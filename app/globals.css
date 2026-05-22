@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Revex Color System */
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --surface: #111111;
+  --surface-elevated: #1a1a1a;
+  --accent-primary: #f97316;
+  --accent-glow: #fb923c;
+  --accent-secondary: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --border-color: rgba(255, 255, 255, 0.07);
+
+  /* Fallback for standard tokens */
+  --card: #111111;
+  --card-foreground: #ffffff;
+  --popover: #111111;
+  --popover-foreground: #ffffff;
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+  --secondary: #a3a3a3;
+  --secondary-foreground: #ffffff;
+  --muted: #333333;
+  --muted-foreground: #a3a3a3;
+  --accent: #f97316;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.07);
+  --input: #1a1a1a;
+  --ring: #f97316;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Space Grotesk", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-metrics: "Space Grotesk", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+/* Revex Custom Styles */
+@layer components {
+  .gradient-headline {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #ffffff 0%, #e8e8e8 100%);
+  }
+
+  .gradient-cta {
+    background-image: linear-gradient(90deg, #f97316, #fb923c);
+  }
+
+  .gradient-divider {
+    background-image: linear-gradient(90deg, transparent, #f97316, transparent);
+  }
+
+  .orange-glow {
+    box-shadow: 0 0 24px rgba(249, 115, 22, 0.4);
+  }
+
+  .glass-card {
+    @apply bg-white/[0.03] border border-white/[0.07] rounded-2xl;
+  }
+
+  .orange-badge {
+    @apply bg-orange-500/10 border border-orange-500/30 text-orange-400 rounded-full px-6 py-2 text-sm;
+  }
+
+  .metric-type {
+    font-family: var(--font-metrics);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-underline {
+    @apply relative inline-block pb-1 hover:text-orange-500 transition-colors;
+  }
+
+  .nav-underline::after {
+    content: "";
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-orange-500 transition-all duration-300;
+  }
+
+  .nav-underline:hover::after {
+    @apply w-full;
+  }
+}
